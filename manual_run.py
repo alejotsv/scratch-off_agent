@@ -23,7 +23,7 @@ def main():
     user_goal = "I want the best odds under $30"
 
     # Generate explanation using Claude
-    print("\n💬 Generating summary using Claude Sonnet 4...\n")
+    print("\n💬 Generating summary using Claude Haiku 4.5...\n")
     summary = summarize_recommendation(top_games, user_goal)
 
     print("📝 Summary:\n")

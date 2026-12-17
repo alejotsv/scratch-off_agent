@@ -36,8 +36,12 @@ Respond with only the JSON object, no explanation.
     body = json.loads(response["body"].read())
     json_text = body["content"][0]["text"]
 
+    # The model may wrap the JSON in a ```json code fence; keep only the object.
+    start, end = json_text.find("{"), json_text.rfind("}")
+    if start == -1 or end == -1:
+        return {"intent": "unsupported"}
+
     try:
-        parsed = json.loads(json_text)
-        return parsed
-    except:
+        return json.loads(json_text[start:end + 1])
+    except json.JSONDecodeError:
         return {"intent": "unsupported"}

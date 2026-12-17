@@ -2,7 +2,7 @@ import boto3
 import json
 
 BEDROCK_REGION = "us-east-1"
-CLAUDE_MODEL_ID = "anthropic.claude-3-sonnet-20240229-v1:0"
+CLAUDE_MODEL_ID = "us.anthropic.claude-haiku-4-5-20251001-v1:0"
 
 bedrock = boto3.client("bedrock-runtime", region_name=BEDROCK_REGION)
 
@@ -20,9 +20,8 @@ def summarize_recommendation(ticket_data: list, user_goal: str) -> str:
                 }
             ],
             "max_tokens": 500,
-            "temperature": 0.7,
+            "temperature": 0.3,
             "top_k": 250,
-            "top_p": 1.0,
             "stop_sequences": []
         }),
         contentType="application/json",
