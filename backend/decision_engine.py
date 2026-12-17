@@ -42,6 +42,9 @@ Respond with only the JSON object, no explanation.
         return {"intent": "unsupported"}
 
     try:
-        return json.loads(json_text[start:end + 1])
+        parsed = json.loads(json_text[start:end + 1])
     except json.JSONDecodeError:
         return {"intent": "unsupported"}
+
+    # Drop null fields so the caller's defaults apply instead of comparing against None.
+    return {key: value for key, value in parsed.items() if value is not None}
